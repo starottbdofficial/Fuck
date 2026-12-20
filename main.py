@@ -10,7 +10,7 @@ DEFAULT_LOGO = os.getenv("DEFAULT_LOGO", "").strip()
 # Add your authorized .txt or .m3u source URLs here.
 # GitHub "blob" URLs are automatically converted to raw URLs.
 SOURCES = [
-    # {"url": "YOUR_TXT_OR_M3U_SOURCE_URL_HERE", "group": "MOVIES"},
+    # {"url": "https://raw.githubusercontent.com/meerl/jackson0829/cf5dcbd57770c825ca2c7406f3e67bb1539c7770/AV3.txt", "group": "MOVIES"},
 ]
 
 OUTPUT_M3U = "playlist.m3u"
