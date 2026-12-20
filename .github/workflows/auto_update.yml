@@ -15,6 +15,9 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -31,15 +34,14 @@ jobs:
 
       - name: Commit and push updated files
         run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action Bot"
-          git add -A playlist.m3u movies.json
-          git diff --cached --quiet || (git commit -m "Auto update playlist [$(date -u +'%Y-%m-%d %H:%M:%S UTC')]" && git push)
-      - name: Commit and push updated files
-        run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action Bot"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
           [ -f playlist.m3u ] && git add playlist.m3u || true
           [ -f movies.json ] && git add movies.json || true
-          git diff --cached --quiet || (git commit -m "Auto update playlist [$(date -u +'%Y-%m-%d %H:%M:%S UTC')]" && git push)
-          
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto update playlist [$(date -u +'%Y-%m-%d %H:%M:%S UTC')]"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            echo "No changes to commit."
+          fi
