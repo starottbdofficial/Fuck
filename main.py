@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 import requests
 
 # Default logo URL (used when an item has no tvg-logo)
-DEFAULT_LOGO = os.getenv("https://github.com/starottbdofficial/Adult-/blob/main/Format.jpg?raw=true", "").strip()
+DEFAULT_LOGO = os.getenv("https://github.com/starottbdofficial/Adult-/blob/main/Format.jpg?raw=true").strip()
 
 # Add your authorized .txt or .m3u source URLs here.
 # GitHub "blob" URLs are automatically converted to raw URLs.
