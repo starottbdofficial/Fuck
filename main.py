@@ -5,12 +5,12 @@ from datetime import datetime, timezone
 import requests
 
 # Default logo URL (used when an item has no tvg-logo)
-DEFAULT_LOGO = os.getenv("https://github.com/starottbdofficial/Adult-/blob/main/Format.jpg?raw=true").strip()
+DEFAULT_LOGO = os.getenv("DEFAULT_LOGO", "https://github.com/starottbdofficial/Adult-/blob/main/Format.jpg?raw=true").strip()
 
 # Add your authorized .txt or .m3u source URLs here.
 # GitHub "blob" URLs are automatically converted to raw URLs.
 SOURCES = [
-     {"url": "https://raw.githubusercontent.com/meerl/jackson0829/cf5dcbd57770c825ca2c7406f3e67bb1539c7770/AV3.txt", "group": "MOVIES"},
+    {"url": "https://raw.githubusercontent.com/meerl/jackson0829/cf5dcbd57770c825ca2c7406f3e67bb1539c7770/AV3.txt", "group": "Adult"},
 ]
 
 OUTPUT_M3U = "playlist.m3u"
