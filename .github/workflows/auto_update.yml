@@ -35,3 +35,11 @@ jobs:
           git config --local user.name "GitHub Action Bot"
           git add -A playlist.m3u movies.json
           git diff --cached --quiet || (git commit -m "Auto update playlist [$(date -u +'%Y-%m-%d %H:%M:%S UTC')]" && git push)
+      - name: Commit and push updated files
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Bot"
+          [ -f playlist.m3u ] && git add playlist.m3u || true
+          [ -f movies.json ] && git add movies.json || true
+          git diff --cached --quiet || (git commit -m "Auto update playlist [$(date -u +'%Y-%m-%d %H:%M:%S UTC')]" && git push)
+          
